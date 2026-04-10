@@ -1,0 +1,48 @@
+<h2>🧠 {{ patient["name"] }} - AI Diagnostic Engine</h2>
+
+<a href="/dashboard">⬅ Back</a>
+
+<hr>
+
+<h3>🏆 Most Likely Diagnosis</h3>
+<p><b>{{ best }}</b> (Score: {{ best_score }})</p>
+
+<hr>
+
+<h3>🧠 AI Breakdown</h3>
+
+{% for d,v in ai_result.items() %}
+<div style="border:1px solid #ccc;padding:10px;margin:5px;">
+    <b>{{ d }}</b><br>
+    Score: {{ v.score }}<br>
+    Risk: {{ v.risk }}<br>
+    Probability: {{ v.probability }}%
+</div>
+{% endfor %}
+
+<hr>
+
+<h3>📊 Chart Data (for visualization)</h3>
+<pre>{{ chart }}</pre>
+
+<hr>
+
+<h3>🧾 Evaluate Disorders</h3>
+
+{% for d in ["Depression","Anxiety","Bipolar","PTSD","OCD"] %}
+
+<form method="POST" action="{{ url_for('save', pid=patient['id'], disorder=d) }}">
+
+<h4>{{ d }}</h4>
+
+{% for i in range(8) %}
+<label>Q{{ i+1 }}</label>
+<input type="number" name="{{ d }}_{{ i }}" min="0" max="5"><br>
+{% endfor %}
+
+<button>💾 Save {{ d }}</button>
+</form>
+
+<hr>
+
+{% endfor %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evalyasyon {{ category }} - {{ patient.name }}</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+<h2 class="text-2xl font-bold mb-4">Evalyasyon {{ category }} - {{ patient.name }}</h2>
+
+<form method="POST">
+<table class="table-auto border-collapse border border-gray-400 w-full">
+<thead>
+<tr><th>#</th><th>Kesyon</th><th>Nivo (0-5)</th></tr>
+</thead>
+<tbody>
+{% for q in questions %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ q }}</td>
+<td>
+<select name="q{{ loop.index0 }}">
+{% for i in range(6) %}
+<option value="{{ i }}">{{ i }}</option>
+{% endfor %}
+</select>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<div class="mt-4">
+<label>Ajoute obsèvasyon pasyan (si genyen):</label>
+<textarea name="observations" class="w-full border rounded px-2 py-2 mt-2" rows="4"></textarea>
+</div>
+
+<button type="submit" class="mt-4 bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-700">Soumèt Evalyasyon</button>
+
+<a href="{{ url_for('patients') }}" class="mt-4 inline-block bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-700">⬅️ Retounen Dashboard</a>
+</form>
+
+</body>
+</html>

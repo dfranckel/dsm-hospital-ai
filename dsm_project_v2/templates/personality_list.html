@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Twoub de la Personnalité - {{ patient.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+<h1 class="text-2xl font-bold mb-4">Twoub de la Personnalité - {{ patient.name }}</h1>
+
+{% for group, subs in personality_subs.items() %}
+    <h2 class="text-xl font-semibold mt-4">{{ group }}</h2>
+    <ul class="list-disc ml-6">
+        {% for sub in subs %}
+            <li>
+                <a href="{{ url_for('personality_eval', pid=patient.id, sub_category=sub) }}" class="text-blue-600 hover:underline">
+                    {{ sub }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+
+<a href="{{ url_for('patients') }}" class="mt-4 inline-block bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-700">Retounen Dashboard</a>
+</body>
+</html>

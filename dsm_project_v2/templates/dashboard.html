@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<form method="POST" action="{{ url_for('add') }}">
+<input name="name" placeholder="Non">
+<input name="dob" type="date">
+<input name="phone" placeholder="Tel">
+<button>Add</button>
+</form>
+</div>
+
+<div class="card">
+{% for p in patients %}
+<p>{{ p.name }} -
+<a href="{{ url_for('patient', pid=p.id) }}">Open</a></p>
+{% endfor %}
+</div>
+
+{% endblock %}

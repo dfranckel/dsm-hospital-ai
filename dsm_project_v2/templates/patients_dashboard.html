@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DSM-5 Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 p-6">
+
+<h1 class="text-2xl font-bold mb-4">DSM-5 Dashboard</h1>
+
+<table class="table-auto w-full bg-white shadow rounded">
+<thead class="bg-gray-200">
+<tr>
+    <th class="p-2">ID</th>
+    <th class="p-2">Non</th>
+    <th class="p-2">DOB</th>
+    <th class="p-2">Telefòn</th>
+    <th class="p-2">Aksyon</th>
+</tr>
+</thead>
+
+<tbody>
+{% for p in patients %}
+<tr class="border-b">
+    <td class="p-2">{{ p.id }}</td>
+    <td class="p-2">{{ p.name }}</td>
+    <td class="p-2">{{ p.dob }}</td>
+    <td class="p-2">{{ p.phone }}</td>
+
+    <td class="p-2 space-x-1">
+        {% for cat in categories %}
+
+            {% if cat == "Twoub de la Personnalité" %}
+                <a href="{{ url_for('personality', pid=p.id) }}"
+                   class="bg-purple-500 text-white px-2 py-1 rounded hover:bg-purple-700 text-sm">
+                   {{ cat }}
+                </a>
+            {% else %}
+                <a href="{{ url_for('dsm', pid=p.id, category=cat) }}"
+                   class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-700 text-sm">
+                   {{ cat }}
+                </a>
+            {% endif %}
+
+        {% endfor %}
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</body>
+</html>

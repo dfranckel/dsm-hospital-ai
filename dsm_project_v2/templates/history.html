@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Istwa Evalyasyon - {{ patient.name }}</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+<h1 class="text-2xl font-bold mb-4">Istwa Evalyasyon - {{ patient.name }}</h1>
+{% for e in evaluations %}
+<div class="border p-3 mb-2 bg-white">
+<strong>{{ e.category }}</strong> - {{ e.date }}<br>
+<ul>
+{% for k, v in e.answers.items() %}
+<li>{{ k }} : {{ v }}</li>
+{% endfor %}
+</ul>
+<p>Obsèvasyon: {{ e.observations }}</p>
+</div>
+{% else %}
+<p>Pa gen evalyasyon pou pasyan sa a.</p>
+{% endfor %}
+<a href="/patients" class="mt-4 inline-block bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-700">Retounen Dashboard</a>
+</body>
+</html>

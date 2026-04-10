@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>📄 HOSPITAL REPORT</h2>
+
+<p>{{ patient["name"] }}</p>
+<p>{{ patient["dob"] }}</p>
+
+<hr>
+
+<table border="1">
+<tr><th>Disorder</th><th>Question</th><th>Score</th></tr>
+
+{% for e in evaluations %}
+<tr>
+<td>{{ e["disorder"] }}</td>
+<td>{{ e["question"] }}</td>
+<td>{{ e["score"] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

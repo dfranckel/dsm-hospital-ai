@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezilta Evalyasyon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans p-6">
+
+<div class="max-w-md mx-auto bg-white rounded shadow p-6 text-center">
+    <h2 class="text-2xl font-bold text-blue-600 mb-4">Rezilta Evalyasyon</h2>
+
+    <p class="mb-2">Score Total: <span class="font-semibold">{{ total }}</span></p>
+    <p class="mb-4">Nivo: <span class="font-semibold">{{ niveau }}</span></p>
+
+    <a href="{{ url_for('pdf', pid=pid) }}" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-700 mr-2">Telechaje PDF Evalyasyon</a>
+    <a href="{{ url_for('patients') }}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-700">Retounen nan Dashboard</a>
+</div>
+
+</body>
+</html>

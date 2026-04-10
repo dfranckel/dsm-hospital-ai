@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>🧠 {{ patient["name"] }}</h2>
+
+<a href="/dashboard">Back</a>
+
+<hr>
+
+<h3>🧠 AI REPORT</h3>
+<ul>
+{% for d,v in ai_report.items() %}
+<li>{{ d }} → {{ v.score }} ({{ v.risk }})</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h3>📊 PSYCH CHART</h3>
+<canvas id="chart"></canvas>
+
+<script>
+const data = {{ chart_data | safe }};
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: Object.keys(data),
+        datasets: [{ data: Object.values(data) }]
+    }
+});
+</script>
+
+<hr>
+
+<h3>📝 DOCTOR NOTES</h3>
+
+<form method="POST" action="{{ url_for('add_note', pid=patient['id']) }}">
+    <textarea name="note"></textarea>
+    <button>Add Note</button>
+</form>
+
+{% for n in notes %}
+<p>🩺 {{ n["note"] }}</p>
+{% endfor %}
+
+<hr>
+
+{% for disorder, questions in disorders.items() %}
+
+<h3>{{ disorder }}</h3>
+
+<form method="POST"
+      action="{{ url_for('save', pid=patient['id'], disorder=disorder) }}">
+
+{% for q in questions %}
+<label>{{ q }}</label><br>
+
+<input type="number"
+       name="{{ disorder }}_{{ loop.index0 }}"
+       min="0" max="{{ max_score }}"
+       value="{{ result.get(disorder, {}).get(q, 0) }}">
+
+<br><br>
+{% endfor %}
+
+<button>Save</button>
+</form>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
